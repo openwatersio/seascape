@@ -105,7 +105,10 @@ const idiv = (a: number, b: number): number => Math.trunc(a / b);
 // ── decode / encode (wire ⇄ decoded layers) ─────────────────────────────────
 export function decodeTile(bytes: ArrayBuffer | Uint8Array): DecodedLayer[] {
   const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  const vt = new VectorTile(new PbfReader(u8));
+  // @mapbox/vector-tile's types still name PBF 4's combined reader/writer class,
+  // but decoding only uses the reader methods that PBF 5 moved to PbfReader.
+  const reader = new PbfReader(u8) as unknown as ConstructorParameters<typeof VectorTile>[0];
+  const vt = new VectorTile(reader);
   const out: DecodedLayer[] = [];
   for (const name of Object.keys(vt.layers)) {
     const layer = vt.layers[name];
