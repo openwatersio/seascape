@@ -63,7 +63,7 @@ curl -s "https://api.cloudflare.com/client/v4/accounts/$ACCT/workers/observabili
   > /tmp/events.json
 ```
 
-The catch-all handler logs `unhandled <path>: <error>` for each 500 it returns: run the query again with `"value":"unhandled "` to count them. For a broad sweep, drop `filters` entirely to see every line the Worker logged; a request that logged nothing has no event. `operation` is one of `includes` / `eq` / `neq` / `exists`. `limit` caps at a few hundred per call; widen `timeframe` or narrow the filter rather than paging.
+The catch-all handler logs `unhandled <path>: <error>` for each 500 it returns: run the query again with `"value":"unhandled "` to count them. For a broad sweep, drop `filters` entirely to see every line the Worker logged; a request that logged nothing has no event. `operation` is one of `includes` / `eq` / `neq` / `exists`. `limit` caps at a few hundred per call, and a result that reaches it is truncated, so its count is a floor. When that happens, split `timeframe` into shorter windows or narrow the filter, and add up the runs.
 
 ### 4. Aggregate
 
