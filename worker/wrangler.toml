@@ -33,7 +33,8 @@ type = "CompiledWasm"
 
 [observability.logs]
 enabled = true
-invocation_logs = true
+# A log event per request bills by volume; console.log output is still recorded.
+invocation_logs = false
 
 # ── Build previews ──────────────────────────────────────────────────────────
 # One long-lived Worker fronting every per-commit build at
