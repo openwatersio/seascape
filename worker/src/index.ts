@@ -430,7 +430,7 @@ export default {
           "no build staged at this path — never published, or expired by the build/ lifecycle",
           { status: 404, headers: { "cache-control": "no-store", ...CORS } },
         );
-      console.log(`unhandled: ${e}`);
+      console.log(`unhandled ${new URL(req.url).pathname}: ${e}`);
       return new Response("internal error", {
         status: 500,
         headers: { "cache-control": "no-store", ...CORS },
