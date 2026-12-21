@@ -144,7 +144,7 @@ jobs:
         run: |
           npm ci
           npm run build -- --base=/${{ github.event.repository.name }}/
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with: { path: dist }
       - id: deployment
         uses: actions/deploy-pages@v5.0.1
