@@ -32,7 +32,7 @@
     "@maplibre/maplibre-gl-style-spec": "^26.11.0"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
